@@ -14,7 +14,7 @@ Manchmal ist es notwendig, dass bei der Einrichtung von Ports einige zusätzlich
 Eine options Konstante kann z.B. so aussehen:
 `{
 "randomSeed": {
-            "name": "Random Seed",
+"name": "Random Seed",
             "type": "text",
             "description": "Ein Seed für den Zufallsgenerator.",
             "standard": "abc",
