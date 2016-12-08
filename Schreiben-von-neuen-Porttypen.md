@@ -12,6 +12,27 @@ Die Klassenkonstante **description** soll den Port beschreiben. Sie dient nur zu
 ### options
 Manchmal ist es notwendig, dass bei der Einrichtung von Ports einige zusätzliche Informationen benötigt werden. Diese werden in der Klassenkonstante **options** festgeleget.
 Eine options Konstante kann z.B. so aussehen:
+`{
+"randomSeed": {
+            "name": "Random Seed",
+            "type": "text",
+            "description": "Ein Seed für den Zufallsgenerator.",
+            "standard": "abc",
+            "tab": 1,
+            "final": True
+        },
+        "min": {
+            "name": "minimaler Wert",
+            "type": "number",
+            "description": "Der minimale Wert als Integer den der Dummyport ausgeben soll.",
+            "standard": 0,
+            "tab": 2,
+            "min": -2000,
+            "max": 2000,
+            "step": 1,
+            "final": False
+        }
+}`
 
 
 
