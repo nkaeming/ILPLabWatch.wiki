@@ -52,3 +52,10 @@ Eine Option des Typ Text wird als normales Textinputfield angezeigt. Im System w
 |:-------:|:----------:|:------------------------------:|:-------:|
 |length|Die Anzahl der Zeichen, die ein Benutzer eingeben darf|20|Nein|
 |regex|Ein regulärer Ausdruck (Pythonkonform), welcher nach der Eingabe überprüft wird||Nein|
+
+# Select
+Eine Option des Typ Select wird als Select Option angezeigt. Im System werden Einstellungen als Werttyp gespeichert. Zusätzliche Einstellungen sind:
+
+|Schlüssel|Beschreibung|Standard wenn nicht spezifiziert|Notwendig|
+|:-------:|:----------:|:------------------------------:|:-------:|
+|options|Die auszuwählenden Optionen als zweier Tupel (Wert, Bezeichner)|(None,None)|Nein|
