@@ -51,3 +51,4 @@ Eine Option des Typ Text wird als normales Textinputfield angezeigt. Im System w
 |Schlüssel|Beschreibung|Standard wenn nicht spezifiziert|Notwendig|
 |:-------:|:----------:|:------------------------------:|:-------:|
 |length|Die Anzahl der Zeichen, die ein Benutzer eingeben darf|20|Nein|
+|regex|Ein regulärer Ausdruck (Pythonkonform), welcher nach der Eingabe überprüft wird||Nein|
