@@ -31,7 +31,7 @@ systemName ist der Name der Option. Diesen wird nie ein Nutzer sehen. Er unterli
 |description|Eine Beschreibung der Option||Nein|
 |standard|Der Standardwert der Option||Nein|
 |final|Wenn hier True gesetzt wird, so kann diese Option vom Nutzer nach der Erstellung nicht mehr geändert werden|False|Nein|
-|tabIndex|Das Auftreten in der Oberfläche, falls nicht gesetzt wird nach Name alphabetisch sortiert||Nein|
+|tabIndex|Das Auftreten in der Oberfläche, falls nicht gesetzt wird nach Name alphabetisch sortiert|0|Nein|
 |required|Ist diese Einstellung auf True, so muss das Feld vom Nutzer ausgefüllt werden|False|Nein|
 
 Jeder Optionstyp kann auch weitere Notwendige oder auch optionale Einstellungen haben (siehe unten)
