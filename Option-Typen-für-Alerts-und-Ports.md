@@ -58,4 +58,4 @@ Eine Option des Typ Select wird als Select Option angezeigt. Im System werden Ei
 
 |Schlüssel|Beschreibung|Standard wenn nicht spezifiziert|Notwendig|
 |:-------:|:----------:|:------------------------------:|:-------:|
-|options|Die auszuwählenden Optionen als zweier Tupel (Wert, Bezeichner)|(None,None)|Nein|
+|options|Die auszuwählenden Optionen als zweier Tupel (Wert, Bezeichner)|[(None,None)]|Nein|
