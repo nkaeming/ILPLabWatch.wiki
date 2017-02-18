@@ -29,12 +29,15 @@ from Ports.AbstractPort import AbstractPort
 class PortName(AbstractPort):
     def __init__(self, settings, id):
         super().__init__(settings, id)
+        self.minRefreshTime = 5
+        self.afterInit()
+
 ````
 Natürlich muss PortName durch den Portnamen ersetzt werden. ACHTUNG: Er muss dem Ordnernamen und dem Dateinamen entsprechen!
 
 Der import importiert die abstrakte Portklasse, die bereits einige wesentliche Funktion für das System enthält. Diese wollen wir durch eigenen Code erweitern.
 
-Die __init__ Methode wird beim erzeugen eines Objektes aus unserer Portklasse aufgerufen. Hier können z.B. GPIO Pins auf in gesetzt werden o.Ä. Es ist unbedingt notwendig von hier den Konstruktor der Superklasse (also in dem Fall AbstractPort) aufzurufen.
+Die __init__ Methode wird beim erzeugen eines Objektes aus unserer Portklasse aufgerufen. Hier können z.B. GPIO Pins auf in gesetzt werden o.Ä. Es ist unbedingt notwendig von hier den Konstruktor der Superklasse (also in dem Fall AbstractPort) aufzurufen. `self.minRefreshTime` setzt die Zeit in Sekunden fest, die zwischen zwei Portabfragen besteht. `self.afterInit()` wird nach der möglichen GPIO Konfiguration ausgeführt. Es ruft an der Klasse AbstractPort eine Methode auf, die das Logging und die Überwachung des Ports startet. Eigentlich sollte diese Methode immer am Ende der Initialisierung aufgerufen werden. 
 
 # Schritt 3: Schreiben der Portlogik
 Im einfachsten Fall soll hier anhand eines Beispiels gezeigt werden, die das implementieren eines Ports abläuft, welcher in festgelegten Zeitintervallen abgefragt wird und kein Bus-System o.Ä. beschreibt. Für Informationen zu diesen Ports, sollte die Port-Reference ([mehr](https://github.com/nkaeming/ILPLabWatch/wiki/UserPort-Reference)) gelesen werden.
@@ -53,6 +56,8 @@ class FesteZahl(AbstractPort):
     """Ein toller Port, welche eine vom Benutzer eingegebene Zahl zurück gibt."""
     def __init__(self, settings, id):
         super().__init__(settings, id)
+        self.minRefreshTime = 5
+        self.nachInit()
 
     def getPrivateState(self):
         """Gibt den aktuellen State des Ports zurück."""
@@ -79,4 +84,34 @@ In unserem Fall möchten wir dem Benutzer die Möglichkeit geben eine Zahl einzu
     }
 }
 ````
-Die Bedeutung der verschiedenen Einstellungen kann [hier](https://github.com/nkaeming/ILPLabWatch/wiki/Option-Typen-f%C3%BCr-Alerts-und-Ports) nachgelesen werden. Wichtig in unserem Fall ist, dass diese Einstellung nun bei der Erstellung von einem Port in der UI abgefragt wird uns wir diese Einstellung in der Portklasse abrufen können.
+Die Bedeutung der verschiedenen Einstellungen kann [hier](https://github.com/nkaeming/ILPLabWatch/wiki/Option-Typen-f%C3%BCr-Alerts-und-Ports) nachgelesen werden. Wichtig in unserem Fall ist, dass diese Einstellung nun bei der Erstellung von einem Port in der UI abgefragt wird und wir diese in der Portklasse abrufen können.
+
+## Zwei weitere notwendige Methoden
+Es gibt noch zwei kleine Methoden, die eine Portklasse implementieren muss.
+
+Das System muss wissen in welchem Wertebereich sich die Messdaten des Ports bewegen. Dazu wird die Methode `getValueRange` implementiert. Als Rückgabewert hat sie ein array like Objekt. An Position 0 steht der minimale Wert als float oder int, an der Stelle 1 steht der maximale Wert als float oder int und bei Position 2 steht die Schrittweite zwischen zwei möglichen Werten. (Natürlich kann diese Methode auch Logikelemente enthalten. Für gewöhnlich genügt aber eine Liste mit [min,max,step])
+
+Für die UI muss eine Methode `getDescription` implementiert werden. Sie hat als Rückgabetyp einen String und gibt einfach eine knappe Beschreibung des Ports zurück.
+
+Unsere Portklasse sollte nun so aussehen:
+````python
+from Ports.AbstractPort import AbstractPort
+
+class FesteZahl(AbstractPort):
+    """Ein toller Port, welche eine vom Benutzer eingegebene Zahl zurück gibt."""
+    def __init__(self, settings, id):
+        super().__init__(settings, id)
+        self.minRefreshTime = 5
+        self.nachInit()
+
+    def getPrivateState(self):
+        """Gibt den aktuellen State des Ports zurück."""
+        return self.getSetting('usernumber')
+
+    def getValueRange(self):
+        """Gibt den Wertebereich des Ports zurück"""
+        return [1,100,0.1]
+
+    def getDescription(self):
+        return "Ein Port, der einen vom Benutzer eingegebenen Wert zurück gibt."
+````
