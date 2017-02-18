@@ -59,3 +59,24 @@ class FesteZahl(AbstractPort):
         return self.getSetting('usernumber')
 ````
 Hier wurde die Methode getPrivateState eingefügt. Der Wert der zurückgegeben wird, ist der der Einstellung **usernumber**. Diese Zahl wurde vom Benutzer vorher in der UI festgelegt. Um das Speichern und auslesen dieser Einstellung braucht man sich an dieser Stelle keine Gedanken machen. Allerdings muss dem System mitgeteilt werden, welche Art von Einstellung dies ist. Dazu mehr im nächsten Abschnitt.
+
+## Benutzereinstellungen definieren
+Fast immer ist es nützlich, dass der Benutzer einige Parameter zum Port einstellen kann. Dies kann z.B. eine Skalierungskonstante, eine Verhaltensauswahl usw. sein. Damit diese Einstellungen im UI angezeigt werden können und später in der Portklasse bereit stehen, werden diese in der config.cfg definiert.
+
+In unserem Fall möchten wir dem Benutzer die Möglichkeit geben eine Zahl einzustellen. Ob diese Einstellung möglich ist, kann [hier](https://github.com/nkaeming/ILPLabWatch/wiki/Option-Typen-f%C3%BCr-Alerts-und-Ports) nachgelesen werden. Offenbar eignet sich der Optiontyp number für unseren Zweck. Die Datei options.cfg sollte nun so aussehen:
+````
+{
+    "usernumber": {
+        "type":"number",
+        "min":1,
+        "max":100,
+        "resolution":0.1,
+        "description": "Eine tolle Zahl, die der Port immer zurück geben soll.",
+        "name": "Zahl",
+        "standard": 1,
+        "tab": 1,
+        "required": true
+    }
+}
+````
+Die Bedeutung der verschiedenen Einstellungen kann [hier](https://github.com/nkaeming/ILPLabWatch/wiki/Option-Typen-f%C3%BCr-Alerts-und-Ports) nachgelesen werden. Wichtig in unserem Fall ist, dass diese Einstellung nun bei der Erstellung von einem Port in der UI abgefragt wird uns wir diese Einstellung in der Portklasse abrufen können.
