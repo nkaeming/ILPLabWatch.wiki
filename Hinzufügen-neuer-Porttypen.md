@@ -37,4 +37,24 @@ Der import importiert die abstrakte Portklasse, die bereits einige wesentliche F
 Die __init__ Methode wird beim erzeugen eines Objektes aus unserer Portklasse aufgerufen. Hier können z.B. GPIO Pins auf in gesetzt werden o.Ä. Es ist unbedingt notwendig von hier den Konstruktor der Superklasse (also in dem Fall AbstractPort) aufzurufen.
 
 # Schritt 3: Schreiben der Portlogik
-Im einfachsten Fall soll hier anhand eines Beispiels gezeigt werden, die das implementieren eines Ports abläuft, welcher in festgelegten Zeitintervallen abgefragt wird und kein Bus-System o.Ä. beschreibt. Für Informationen zu diesen Ports, sollte die Port-Reference ([mehr](https://github.com/nkaeming/ILPLabWatch/wiki/UserPort-Reference))gelesen werden.
+Im einfachsten Fall soll hier anhand eines Beispiels gezeigt werden, die das implementieren eines Ports abläuft, welcher in festgelegten Zeitintervallen abgefragt wird und kein Bus-System o.Ä. beschreibt. Für Informationen zu diesen Ports, sollte die Port-Reference ([mehr](https://github.com/nkaeming/ILPLabWatch/wiki/UserPort-Reference)) gelesen werden.
+
+Angenommen wir wollen einen Port erstellen, welcher einen vorher vom Benutzer eingestellten Wert ausgibt. Nennen wir diesen Port im folgenden FesteZahl (Wenig sinnvoll, aber geht auf die wesentlichen Aspekte ein.)
+
+## Erstellen der Methode zum Sensor auslesen
+Die Sensorlogik wird in der Methode `getPrivateState` implementiert. Sie hat den Rückgabetyp int oder float und hat keine Parameter.
+
+In unserem Fall soll hier einfach der vom Benutzer in der UI eingegebene Wert zurückgegeben werden. Die Portklasse sollte nun so aussehen:
+
+````python
+from Ports.AbstractPort import AbstractPort
+
+class FesteZahl(AbstractPort):
+    """Ein toller Port, welche eine vom Benutzer eingegebene Zahl zurück gibt."""
+    def __init__(self, settings, id):
+        super().__init__(settings, id)
+
+    def getPrivateState(self):
+        """Gibt den aktuellen State des Ports zurück."""
+        return self.getSetting('usernumber')
+````
