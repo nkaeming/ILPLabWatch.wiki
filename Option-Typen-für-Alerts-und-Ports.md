@@ -34,7 +34,7 @@ systemName ist der Name der Option. Diesen wird nie ein Nutzer sehen. Er unterli
 |tabIndex|Das Auftreten in der Oberfläche, falls nicht gesetzt wird nach Name alphabetisch sortiert|0|Nein|
 |required|Ist diese Einstellung auf True, so muss das Feld vom Nutzer ausgefüllt werden|False|Nein|
 
-Jeder Optionstyp kann auch weitere Notwendige oder auch optionale Einstellungen haben (siehe unten)
+Jeder Optionstyp kann auch weitere notwendige oder auch optionale Einstellungen haben (siehe unten)
 
 # Number
 Eine Option des Typ Number wird in der Benutzeroberfläche als Numberinputfield angezeigt und durch das System geprüft. Es wird zunächst nicht zwischen Floats oder Integern unterschieden (siehe resolution). Weitere Einstellungen neben denen für alle Typen sind:
