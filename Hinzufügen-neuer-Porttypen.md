@@ -3,8 +3,8 @@ Portklassen sind die lesende Schnittstelle zwischen ILPLabWatch und der Hardware
 * Sensordaten zu erfassen
 * Einstellungsmöglichkeiten zu definieren
 * Das Leseverhalten zu beeinflussen
-# Schritt 0: Vorbereitung
 
+# Schritt 0: Vorbereitung
 Bevor die Entwicklung von Postklassen beginnen kann, müssen folgende Dinge überlegt werden:
 * Wie wird der Sensor von Python angesteuert?
 * Wie häufig ist es technisch möglich den Sensor anzusteuern?
