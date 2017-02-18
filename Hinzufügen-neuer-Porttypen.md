@@ -23,7 +23,7 @@ Die wichtigste Datei im Ordner ist die PortName.py. WICHTIG: Der Name dieser Dat
 # Schritt 2: Vorbereiten der Portklasse
 Bevor die eigentliche Portlogik implementiert werden kann, muss eine Klassenstruktur geschaffen werden. Dazu wird in einer IDE/Editor die Datei PortName.py geöffnet und folgender Inhalt eingefügt:
 
-````
+````python
 from Ports.AbstractPort import AbstractPort
 
 class PortName(AbstractPort):
