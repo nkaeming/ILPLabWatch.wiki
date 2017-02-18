@@ -5,10 +5,17 @@ Portklassen sind die lesende Schnittstelle zwischen ILPLabWatch und der Hardware
 * Das Leseverhalten zu beeinflussen
 # Schritt 0: Vorbereitung
 
-Bevor die Entwicklung von Postklassen beginne kann, müssen folgende Dinge überlegt werden:
+Bevor die Entwicklung von Postklassen beginnen kann, müssen folgende Dinge überlegt werden:
 * Wie wird der Sensor von Python angesteuert?
 * Wie häufig ist es technisch möglich den Sensor anzusteuern?
 * Handelt es sich um ein Bus-System (z.B. OneWire)? Können mehrere physische Sensoren von einer Portklasse (z.B. Digital Analog Wandler) angesteuert werden?
 * Ist der Port selbst reaktiv, kann er also ohne zeitlich wiederholenden Aufruf Veränderungen mitteilen? (Betrachte Hierzu das Entwurfsmuster Observer-Listener) Ein Beispiel sind die einfachen IO-Ports
-# Schritt 1: Erstellen der Dateistruktur
 
+# Schritt 1: Erstellen der Dateistruktur
+In dem Ordner Ports/UserPorts werden die Python Module für selbst entwickelte Ports gespeichert. Für den neuen Port muss ein Ordner mit dem gewünschten Namen bereitgestellt werden. Portnamen bestehen aus Buchstaben (keine Umlaute) und ggf. Zahlen. Idealerweise folgen sie der CamelCase Schreibweise ([mehr](https://en.wikipedia.org/wiki/Camel_case)).
+
+In dem Ordner muss eine leere Pythondatei mit dem Namen `__init__.py` erstellt werden. Sie sorgt dafür, dass das System den Ordner als Modul erkennt.
+
+Für bestimmte Regeln in der Benutzeroberfläche muss eine Datei `options.cfg` erstellt werden. In ihr muss zunächst `{}` ein leeres Python dict bzw. eine leere JSON Struktur erzeugt werden.
+
+Die wichtigste Datei im Ordner ist die PortName.py. WICHTIG: Der Name dieser Datei muss genau (Case Sensitiv) dem Ordnernamen entsprechen. Sie kann zunächst leer gelassen werden.
