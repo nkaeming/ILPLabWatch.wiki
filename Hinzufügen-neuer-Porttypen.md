@@ -35,3 +35,6 @@ Natürlich muss PortName durch den Portnamen ersetzt werden. ACHTUNG: Er muss de
 Der import importiert die abstrakte Portklasse, die bereits einige wesentliche Funktion für das System enthält. Diese wollen wir durch eigenen Code erweitern.
 
 Die __init__ Methode wird beim erzeugen eines Objektes aus unserer Portklasse aufgerufen. Hier können z.B. GPIO Pins auf in gesetzt werden o.Ä. Es ist unbedingt notwendig von hier den Konstruktor der Superklasse (also in dem Fall AbstractPort) aufzurufen.
+
+# Schritt 3: Schreiben der Portlogik
+Im einfachsten Fall soll hier anhand eines Beispiels gezeigt werden, die das implementieren eines Ports abläuft, welcher in festgelegten Zeitintervallen abgefragt wird und kein Bus-System o.Ä. beschreibt. Für Informationen zu diesen Ports, sollte die Port-Reference gelesen werden.
