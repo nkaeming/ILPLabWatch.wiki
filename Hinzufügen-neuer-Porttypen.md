@@ -58,3 +58,4 @@ class FesteZahl(AbstractPort):
         """Gibt den aktuellen State des Ports zurück."""
         return self.getSetting('usernumber')
 ````
+Hier wurde die Methode getPrivateState eingefügt. Der Wert der zurückgegeben wird, ist der der Einstellung **usernumber**. Diese Zahl wurde vom Benutzer vorher in der UI festgelegt. Um das Speichern und auslesen dieser Einstellung braucht man sich an dieser Stelle keine Gedanken machen. Allerdings muss dem System mitgeteilt werden, welche Art von Einstellung dies ist. Dazu mehr im nächsten Abschnitt.
