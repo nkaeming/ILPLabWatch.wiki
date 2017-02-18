@@ -19,3 +19,14 @@ In dem Ordner muss eine leere Pythondatei mit dem Namen `__init__.py` erstellt w
 Für bestimmte Regeln in der Benutzeroberfläche muss eine Datei `options.cfg` erstellt werden. In ihr muss zunächst `{}` ein leeres Python dict bzw. eine leere JSON Struktur erzeugt werden.
 
 Die wichtigste Datei im Ordner ist die PortName.py. WICHTIG: Der Name dieser Datei muss genau (Case Sensitiv) dem Ordnernamen entsprechen. Sie kann zunächst leer gelassen werden.
+
+# Schritt 2: Vorbereiten der Portklasse
+Bevor die eigentliche Portlogik implementiert werden kann, muss eine Klassenstruktur geschaffen werden. Dazu wird in einer IDE/Editor die Datei PortName.py geöffnet und folgender Inhalt eingefügt:
+
+````
+from Ports.AbstractPort import AbstractPort
+
+class PortName(AbstractPort):
+    def __init__(self, settings, id):
+        super().__init__(settings, id)
+````
