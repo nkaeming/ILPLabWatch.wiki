@@ -115,3 +115,53 @@ class FesteZahl(AbstractPort):
     def getDescription(self):
         return "Ein Port, der einen vom Benutzer eingegebenen Wert zurück gibt."
 ````
+
+# Schritt 4: Wiring einstellen
+In dem gezeigten Beispiel spielt es zwar keine Rolle, werden reale Ports erzeugt, ist die Information über den Anschluss am Raspberry Pi jedoch unabdingbar. Die Ports und ihre möglichen Anschlüsse sind in der Datei **conf/wiringConf.cfg** festgelegt.
+
+Zu Beginn sollte diese Datei so aussehen:
+````
+{
+    "SystemPorts": {
+        "statusLED": "20",
+        "warnLED": "21"
+    }
+}
+````
+Sie besteht aus Schlüsseln und Werten. Die Schlüssel haben den gleichen Namen wie die Portklasse und die Werte sind wiederum Python dicts. Möchten wir nun, dass unser oben erstellte Port Anschlüsse zugewiesen bekommt, kann dies so aussehen:
+````
+{
+    "SystemPorts": {
+        "statusLED": "20",
+        "warnLED": "21"
+    },
+    "FesteZahl": {
+        "FEST1": "1",
+        "FEST2": "2"
+    }
+}
+````
+FEST1 und FEST2 sind Namen für die Benutzeroberfläche. 1 und 2 können z.B. Nummern für die GPIO Pins sein, oder Zeichenketten, welche von der Portklasse als Anschluss interpretiert werden. (betrachte auch dynamische Ports oder Bus-Systeme, dazu mehr in der Port Reference).
+Um in unserer Portklasse auf diese Information zugreifen zu können, wird die Hilfsmethode `getInternalPin()` angeboten. Möchten wir also, dass unsere feste Zahl mit der Anschlussnummer multipliziert wird, könnte unsere Portklasse so aussehen:
+````python
+from Ports.AbstractPort import AbstractPort
+
+class FesteZahl(AbstractPort):
+    """Ein toller Port, welche eine vom Benutzer eingegebene Zahl zurück gibt."""
+    def __init__(self, settings, id):
+        super().__init__(settings, id)
+        self.minRefreshTime = 5
+        self.nachInit()
+
+    def getPrivateState(self):
+        """Gibt den aktuellen State des Ports zurück."""
+        return self.getSetting('usernumber') * self.getInternalPort()
+
+    def getValueRange(self):
+        """Gibt den Wertebereich des Ports zurück"""
+        return [1,100,0.1]
+
+    def getDescription(self):
+        return "Ein Port, der einen vom Benutzer eingegebenen Wert zurück gibt."
+````
+Hat der Benutzer z.B. einen Port an Anschluss FEST1 erzeugt und die Zahl 2 eingegeben, so wird der Port den Wert `2*1 = 2` zurück geben.
