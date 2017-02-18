@@ -30,3 +30,8 @@ class PortName(AbstractPort):
     def __init__(self, settings, id):
         super().__init__(settings, id)
 ````
+Natürlich muss PortName durch den Portnamen ersetzt werden. ACHTUNG: Er muss dem Ordnernamen und dem Dateinamen entsprechen!
+
+Der import importiert die abstrakte Portklasse, die bereits einige wesentliche Funktion für das System enthält. Diese wollen wir durch eigenen Code erweitern.
+
+Die __init__ Methode wird beim erzeugen eines Objektes aus unserer Portklasse aufgerufen. Hier können z.B. GPIO Pins auf in gesetzt werden o.Ä. Es ist unbedingt notwendig von hier den Konstruktor der Superklasse (also in dem Fall AbstractPort) aufzurufen.
