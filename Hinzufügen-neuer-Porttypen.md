@@ -155,7 +155,7 @@ class FesteZahl(AbstractPort):
 
     def getPrivateState(self):
         """Gibt den aktuellen State des Ports zurück."""
-        return self.getSetting('usernumber') * self.getInternalPort()
+        return self.getSetting('usernumber') * self.getInternalPin()
 
     def getValueRange(self):
         """Gibt den Wertebereich des Ports zurück"""
